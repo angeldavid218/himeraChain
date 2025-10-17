@@ -46,6 +46,7 @@ import (
 	ibckeeper "github.com/cosmos/ibc-go/v10/modules/core/keeper"
 
 	"himeraChain/docs"
+	evmmodulekeeper "himeraChain/x/evm/keeper"
 	himerachainmodulekeeper "himeraChain/x/himerachain/keeper"
 )
 
@@ -101,6 +102,7 @@ type App struct {
 	// simulation manager
 	sm                *module.SimulationManager
 	HimerachainKeeper himerachainmodulekeeper.Keeper
+	EvmKeeper         evmmodulekeeper.Keeper
 }
 
 func init() {
@@ -174,6 +176,7 @@ func New(
 		&app.CircuitBreakerKeeper,
 		&app.ParamsKeeper,
 		&app.HimerachainKeeper,
+		&app.EvmKeeper,
 	); err != nil {
 		panic(err)
 	}

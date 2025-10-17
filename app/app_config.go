@@ -1,6 +1,8 @@
 package app
 
 import (
+	_ "himeraChain/x/evm/module"
+	evmmoduletypes "himeraChain/x/evm/types"
 	_ "himeraChain/x/himerachain/module"
 	himerachainmoduletypes "himeraChain/x/himerachain/types"
 	"time"
@@ -126,6 +128,7 @@ var (
 						ibcexported.ModuleName,
 						// chain modules
 						himerachainmoduletypes.ModuleName,
+						evmmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
 					EndBlockers: []string{
@@ -135,6 +138,7 @@ var (
 						group.ModuleName,
 						// chain modules
 						himerachainmoduletypes.ModuleName,
+						evmmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
 					// The following is mostly only needed when ModuleName != StoreKey name.
@@ -172,6 +176,7 @@ var (
 						icatypes.ModuleName,
 						// chain modules
 						himerachainmoduletypes.ModuleName,
+						evmmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
 				}),
@@ -271,6 +276,10 @@ var (
 			{
 				Name:   himerachainmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&himerachainmoduletypes.Module{}),
+			},
+			{
+				Name:   evmmoduletypes.ModuleName,
+				Config: appconfig.WrapAny(&evmmoduletypes.Module{}),
 			},
 			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},
